@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Mes Favoris</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" href="../assets/css/bootstrap.min.css">
+    <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+
+<body class="bg-light">
+
+    <nav class="navbar navbar-dark bg-success">
+        <div class="container">
+            <a class="navbar-brand" href="../index.html">⬅ Food Scanner</a>
+            <span class="navbar-text text-white">Favoris</span>
+        </div>
+    </nav>
+
+    <main class="container my-4">
+        <div class="d-flex justify-content-between mb-3">
+            <h5>Produits favoris</h5>
+        </div>
+
+        <div id="favoritesList" class="row g-3"></div>
+
+        <p id="emptyMsg" class="text-center text-muted d-none">
+            Aucun favori pour le moment
+        </p>
+    </main>
+
+    <script type="module">
+        import { getFavorites, toggleFavorite } from '../assets/js/storage.js';
+
+        const list = document.getElementById('favoritesList');
+        const empty = document.getElementById('emptyMsg');
+
+        function render() {
+            const favorites = getFavorites();
+            list.innerHTML = '';
+
+            if (!favorites.length) {
+                empty.classList.remove('d-none');
+                return;
+            }
+
+            empty.classList.add('d-none');
+
+            favorites.forEach(p => {
+                const div = document.createElement('col');
+                div.className = 'col-md-6';
+                div.innerHTML = `
+            <div class="card shadow-sm h-100">
+                <div class="card-body d-flex gap-3 position-relative">
+                    <img src="${p.image}" width="80" class="rounded">
+                    <div class="flex-grow-1">
+                        <h6 class="mb-1">${p.name}</h6>
+                        <small class="text-muted">${p.brand}</small><br>
+                        <small>Code : ${p.barcode}</small>
+                    </div>
+                    <button class="btn btn-sm btn-outline-danger remove-btn" data-barcode="${p.barcode}">
+                        🗑️
+                    </button>
+                </div>
+            </div>`;
+
+                div.querySelector('.remove-btn').onclick = () => {
+                    toggleFavorite({ _id: p.barcode });
+                    render();
+                };
+
+                list.appendChild(div);
+            });
+        }
+
+        render();
+    </script>
+
+    <style>
+        .remove-btn {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+        }
+    </style>
+
+</body>
+
+</html>

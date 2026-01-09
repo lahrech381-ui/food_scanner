@@ -1,0 +1,52 @@
+/* Custom styles for Food Scanner */
+
+:root {
+    --primary-color: #198754;
+    --secondary-color: #f8f9fa;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    padding-bottom: 50px;
+}
+
+#scanner-container {
+    position: relative;
+    max-width: 500px;
+    margin: 0 auto;
+    overflow: hidden;
+    height: 300px;
+    background: #000;
+}
+
+#scanner-container video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* Quagga drawing canvas */
+.drawingBuffer {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+}
+
+#productImage {
+    max-height: 250px;
+    object-fit: contain;
+}
+
+.badge {
+    text-transform: uppercase;
+    font-weight: 600;
+}
+
+/* Mobile optimizations */
+@media (max-width: 576px) {
+    #scanner-container {
+        height: 200px;
+    }
+}

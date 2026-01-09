@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Food Scanner | Scan Produits Alimentaires</title>
+
+    <!-- Bootstrap 5 -->
+    <link rel="stylesheet" href="assets/css/bootstrap.min.css">
+
+    <!-- Icons -->
+    <link rel="stylesheet" href="assets/css/icons.css">
+
+    <!-- Style personnalisé -->
+    <link rel="stylesheet" href="assets/css/style.css">
+
+    <!-- PWA -->
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#198754">
+</head>
+
+<body class="bg-light">
+
+<!-- HEADER -->
+<nav class="navbar navbar-expand-lg navbar-dark bg-success shadow-sm">
+    <div class="container">
+        <a class="navbar-brand fw-bold" href="#">
+            🥗 Food Scanner
+        </a>
+    </div>
+</nav>
+
+<!-- MAIN -->
+<main class="container my-4">
+
+    <!-- SECTION SCAN -->
+    <section class="card shadow-sm mb-4">
+        <div class="card-body text-center">
+
+            <h5 class="fw-bold mb-3">Scanner un produit</h5>
+
+            <!-- Camera preview -->
+            <div id="scanner-container" class="mb-3 d-none">
+                <video id="camera" class="w-100 rounded"></video>
+            </div>
+
+            <!-- Buttons -->
+            <div class="d-grid gap-2 d-md-flex justify-content-center">
+                <button id="startScanBtn" class="btn btn-success">
+                    📷 Démarrer le scan
+                </button>
+                <button id="stopScanBtn" class="btn btn-outline-danger d-none">
+                    ⛔ Arrêter
+                </button>
+            </div>
+
+            <!-- Manual input -->
+            <div class="input-group mt-4">
+                <input type="text" id="manualCode" class="form-control" placeholder="Entrer le code-barres (EAN / UPC)">
+                <button id="searchBtn" class="btn btn-primary">
+                    🔍 Rechercher
+                </button>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- LOADING -->
+    <div id="loading" class="text-center my-3 d-none">
+        <div class="spinner-border text-success"></div>
+        <p class="mt-2">Recherche du produit...</p>
+    </div>
+
+    <!-- PRODUCT RESULT -->
+    <section id="productSection" class="card shadow-sm d-none">
+        <div class="card-body">
+
+            <div class="row">
+                <div class="col-md-4 text-center">
+                    <img id="productImage" src="assets/img/placeholder.png" class="img-fluid rounded mb-3" alt="Produit">
+                    <span id="nutriScore" class="badge fs-6"></span>
+                </div>
+
+                <div class="col-md-8">
+                    <h4 id="productName" class="fw-bold"></h4>
+                    <p id="productBrand" class="text-muted mb-1"></p>
+                    <p><strong>Catégorie :</strong> <span id="productCategory"></span></p>
+                    <p><strong>Pays :</strong> <span id="productCountry"></span></p>
+                    <p><strong>Code-barres :</strong> <span id="productBarcode"></span></p>
+                </div>
+            </div>
+
+            <hr>
+
+            <!-- INGREDIENTS -->
+            <h6 class="fw-bold">🧾 Ingrédients</h6>
+            <p id="ingredients"></p>
+
+            <!-- ALLERGENS -->
+            <h6 class="fw-bold">⚠️ Allergènes</h6>
+            <p id="allergens"></p>
+
+            <!-- NUTRITION -->
+            <h6 class="fw-bold">🍎 Valeurs nutritionnelles (100g)</h6>
+            <ul class="list-group mb-3">
+                <li class="list-group-item">Calories : <span id="calories"></span></li>
+                <li class="list-group-item">Sucres : <span id="sugars"></span></li>
+                <li class="list-group-item">Graisses : <span id="fat"></span></li>
+                <li class="list-group-item">Sel : <span id="salt"></span></li>
+                <li class="list-group-item">Protéines : <span id="proteins"></span></li>
+            </ul>
+
+            <!-- ACTIONS -->
+            <div class="d-flex gap-2">
+                <button id="saveHistoryBtn" class="btn btn-outline-secondary">
+                    💾 Historique
+                </button>
+                <button id="favoriteBtn" class="btn btn-outline-warning">
+                    ⭐ Favori
+                </button>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- ERROR -->
+    <div id="errorBox" class="alert alert-danger d-none mt-4"></div>
+
+</main>
+
+<!-- FOOTER -->
+<footer class="text-center py-3 text-muted">
+    © 2026 – Food Scanner | OpenFoodFacts
+</footer>
+
+<!-- LIBS -->
+<script src="assets/libs/quagga.min.js"></script>
+<script src="assets/libs/jsqr.min.js"></script>
+
+<!-- APP JS -->
+<script type="module" src="assets/js/app.js"></script>
+
+<!-- SERVICE WORKER -->
+<script>
+if ('serviceWorker' in navigator) {
+    navigator.serviceWorker.register('service-worker.js');
+}
+</script>
+
+</body>
+</html>
